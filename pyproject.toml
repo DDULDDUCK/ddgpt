@@ -1,0 +1,24 @@
+[project]
+name = "nanogpt-ko"
+version = "0.1.0"
+description = "한국어 LLM을 밑바닥부터 구현 — ~50M params, M4 Pro 24GB 최적화"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.5",
+    "numpy>=2.0",
+    "tqdm",
+    "datasets",          # HuggingFace datasets (한국어 데이터 로딩)
+    "wandb",             # 학습 모니터링 (선택)
+    "tiktoken",          # 참고용 (직접 BPE 구현하지만 비교용)
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ipython",
+    "matplotlib",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
